@@ -1,0 +1,746 @@
+{
+  "info": {
+    "_postman_id": "d79513f9-2928-46bf-a644-d7923e9c561b",
+    "name": "Employees",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "7376211",
+    "_collection_link": "https://go.postman.co/collection/7376211-d79513f9-2928-46bf-a644-d7923e9c561b?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "GetById",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{host}}/employees/1",
+          "host": [
+            "{{host}}"
+          ],
+          "path": [
+            "employees",
+            "1"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "UserNotFound",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{host}}/employees/8",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "employees",
+                "8"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 02 Dec 2026 15:27:39 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"timestamp\": \"2026-12-02T15:27:39.314790900Z\",\n  \"status\": 404,\n  \"error\": \"Not Found\",\n  \"message\": \"Employee not found with ID: 8\",\n  \"path\": \"/employees/8\"\n}"
+        },
+        {
+          "name": "InvalidUserId",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{host}}/employees/A",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "employees",
+                "A"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 02 Dec 2026 15:28:13 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"timestamp\": \"2026-12-02T15:28:13.980753600Z\",\n  \"status\": 400,\n  \"error\": \"Bad Request\",\n  \"message\": \"Invalid value for parameter: id\",\n  \"path\": \"/employees/A\"\n}"
+        },
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{host}}/employees/1",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "employees",
+                "1"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 02 Dec 2026 15:28:43 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 1,\n  \"firstName\": \"Emanuel\",\n  \"middleName\": \"\",\n  \"paternalSurname\": \"Roque\",\n  \"maternalSurname\": \"Pimentel\",\n  \"age\": 30,\n  \"sex\": \"M\",\n  \"birthDate\": \"04-12-1992\",\n  \"position\": \"Dev\",\n  \"createdAt\": \"2026-12-02T08:28:25.619115\",\n  \"active\": true\n}"
+        }
+      ]
+    },
+    {
+      "name": "UpdateById",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"firstName\": \"Emanuel\",\r\n  \"paternalSurname\": \"Roque\",\r\n  \"age\": 34,\r\n  \"sex\": \"Male\",\r\n  \"birthDate\": \"04-12-1992\",\r\n  \"position\": \"DevSr\",\r\n  \"active\": true,\r\n  \"middleName\": \"Primero\",\r\n  \"maternalSurname\": \"Pimentel\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{host}}/employees/1",
+          "host": [
+            "{{host}}"
+          ],
+          "path": [
+            "employees",
+            "1"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "DataFormatError",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"firstName\": \"Emanuel\",\r\n  \"paternalSurname\": \"Roque\",\r\n  \"age\": \"veinte\",\r\n  \"sex\": \"Male\",\r\n  \"birthDate\": \"04-12-1992\",\r\n  \"position\": \"DevSr\",\r\n  \"active\": true,\r\n  \"middleName\": \"Primero\",\r\n  \"maternalSurname\": \"Pimentel\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/employees/1",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "employees",
+                "1"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 02 Dec 2026 15:40:53 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"timestamp\": \"2026-12-02T15:40:53.500196800Z\",\n  \"status\": 400,\n  \"error\": \"Bad Request\",\n  \"message\": \"Invalid request body or data format\",\n  \"path\": \"/employees/1\"\n}"
+        },
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"firstName\": \"Emanuel\",\r\n  \"paternalSurname\": \"Roque\",\r\n  \"age\": 34,\r\n  \"sex\": \"Male\",\r\n  \"birthDate\": \"04-12-1992\",\r\n  \"position\": \"DevSr\",\r\n  \"active\": true,\r\n  \"middleName\": \"Primero\",\r\n  \"maternalSurname\": \"Pimentel\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/employees/1",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "employees",
+                "1"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 02 Dec 2026 15:41:34 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 1,\n  \"firstName\": \"Emanuel\",\n  \"middleName\": \"Primero\",\n  \"paternalSurname\": \"Roque\",\n  \"maternalSurname\": \"Pimentel\",\n  \"age\": 34,\n  \"sex\": \"Male\",\n  \"birthDate\": \"04-12-1992\",\n  \"position\": \"DevSr\",\n  \"createdAt\": \"2026-12-02T08:28:25.619115\",\n  \"active\": true\n}"
+        }
+      ]
+    },
+    {
+      "name": "DeleteById",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{host}}/employees/1",
+          "host": [
+            "{{host}}"
+          ],
+          "path": [
+            "employees",
+            "1"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "InvalidUserId",
+          "originalRequest": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{host}}/employees/A",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "employees",
+                "A"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 02 Dec 2026 15:42:35 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"timestamp\": \"2026-12-02T15:42:35.895937200Z\",\n  \"status\": 400,\n  \"error\": \"Bad Request\",\n  \"message\": \"Invalid value for parameter: id\",\n  \"path\": \"/employees/A\"\n}"
+        },
+        {
+          "name": "UserNotFount",
+          "originalRequest": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{host}}/employees/8",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "employees",
+                "8"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 02 Dec 2026 15:43:18 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"timestamp\": \"2026-12-02T15:43:18.215758200Z\",\n  \"status\": 404,\n  \"error\": \"Not Found\",\n  \"message\": \"Employee not found with ID: 8\",\n  \"path\": \"/employees/8\"\n}"
+        },
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{host}}/employees/1",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "employees",
+                "1"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "text",
+          "header": [
+            {
+              "key": "Date",
+              "value": "Wed, 02 Dec 2026 15:43:46 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "body": ""
+        }
+      ]
+    },
+    {
+      "name": "Create",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "[\r\n  {\r\n    \"firstName\": \"Emanuel\",\r\n    \"middleName\": \"\",\r\n    \"paternalSurname\": \"Roque\",\r\n    \"maternalSurname\": \"Pimentel\",\r\n    \"age\": 33,\r\n    \"sex\": \"M\",\r\n    \"birthDate\": \"04-12-1992\",\r\n    \"position\": \"DevSr\",\r\n    \"active\": true\r\n  },\r\n  {\r\n    \"firstName\": \"Jose\",\r\n    \"middleName\": \"\",\r\n    \"paternalSurname\": \"Pomelo\",\r\n    \"maternalSurname\": \"Laureles\",\r\n    \"age\": 45,\r\n    \"sex\": \"M\",\r\n    \"birthDate\": \"01-12-1995\",\r\n    \"position\": \"DevSr\",\r\n    \"active\": true\r\n  },\r\n  {\r\n    \"firstName\": \"Maria\",\r\n    \"middleName\": \"\",\r\n    \"paternalSurname\": \"Rocha\",\r\n    \"maternalSurname\": \"Zavala\",\r\n    \"age\": 25,\r\n    \"sex\": \"F\",\r\n    \"birthDate\": \"04-01-2000\",\r\n    \"position\": \"DevSr\",\r\n    \"active\": true\r\n  }\r\n]",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{host}}/employees",
+          "host": [
+            "{{host}}"
+          ],
+          "path": [
+            "employees"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "DataFormatError",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "[\r\n  {\r\n    \"firstName\": \"Emanuel\",\r\n    \"middleName\": \"\",\r\n    \"paternalSurname\": \"Roque\",\r\n    \"maternalSurname\": \"Pimentel\",\r\n    \"age\": \"doce\",\r\n    \"sex\": \"M\",\r\n    \"birthDate\": \"04-12-1992\",\r\n    \"position\": \"DevSr\",\r\n    \"active\": true\r\n  },\r\n  {\r\n    \"firstName\": \"Jose\",\r\n    \"middleName\": \"\",\r\n    \"paternalSurname\": \"Pomelo\",\r\n    \"maternalSurname\": \"Laureles\",\r\n    \"age\": \"doce\",\r\n    \"sex\": \"M\",\r\n    \"birthDate\": \"01-12-1995\",\r\n    \"position\": \"DevSr\",\r\n    \"active\": true\r\n  },\r\n  {\r\n    \"firstName\": \"Maria\",\r\n    \"middleName\": \"\",\r\n    \"paternalSurname\": \"Rocha\",\r\n    \"maternalSurname\": \"Zavala\",\r\n    \"age\": \"doce\",\r\n    \"sex\": \"F\",\r\n    \"birthDate\": \"04-01-2000\",\r\n    \"position\": \"DevSr\",\r\n    \"active\": true\r\n  }\r\n]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/employees",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "employees"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 02 Dec 2026 15:48:00 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"timestamp\": \"2026-12-02T15:48:00.777814700Z\",\n  \"status\": 400,\n  \"error\": \"Bad Request\",\n  \"message\": \"Invalid request body or data format\",\n  \"path\": \"/employees\"\n}"
+        },
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "[\r\n  {\r\n    \"firstName\": \"Emanuel\",\r\n    \"middleName\": \"\",\r\n    \"paternalSurname\": \"Roque\",\r\n    \"maternalSurname\": \"Pimentel\",\r\n    \"age\": 33,\r\n    \"sex\": \"M\",\r\n    \"birthDate\": \"04-12-1992\",\r\n    \"position\": \"DevSr\",\r\n    \"active\": true\r\n  },\r\n  {\r\n    \"firstName\": \"Jose\",\r\n    \"middleName\": \"\",\r\n    \"paternalSurname\": \"Pomelo\",\r\n    \"maternalSurname\": \"Laureles\",\r\n    \"age\": 45,\r\n    \"sex\": \"M\",\r\n    \"birthDate\": \"01-12-1995\",\r\n    \"position\": \"DevSr\",\r\n    \"active\": true\r\n  },\r\n  {\r\n    \"firstName\": \"Maria\",\r\n    \"middleName\": \"\",\r\n    \"paternalSurname\": \"Rocha\",\r\n    \"maternalSurname\": \"Zavala\",\r\n    \"age\": 25,\r\n    \"sex\": \"F\",\r\n    \"birthDate\": \"04-01-2000\",\r\n    \"position\": \"DevSr\",\r\n    \"active\": true\r\n  }\r\n]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/employees",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "employees"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 02 Dec 2026 15:49:08 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "body": "[\n  {\n    \"id\": 2,\n    \"firstName\": \"Emanuel\",\n    \"middleName\": \"\",\n    \"paternalSurname\": \"Roque\",\n    \"maternalSurname\": \"Pimentel\",\n    \"age\": 33,\n    \"sex\": \"M\",\n    \"birthDate\": \"04-12-1992\",\n    \"position\": \"DevSr\",\n    \"createdAt\": \"2026-12-02T09:49:08.7969583\",\n    \"active\": true\n  },\n  {\n    \"id\": 3,\n    \"firstName\": \"Jose\",\n    \"middleName\": \"\",\n    \"paternalSurname\": \"Pomelo\",\n    \"maternalSurname\": \"Laureles\",\n    \"age\": 45,\n    \"sex\": \"M\",\n    \"birthDate\": \"01-12-1995\",\n    \"position\": \"DevSr\",\n    \"createdAt\": \"2026-12-02T09:49:08.803772\",\n    \"active\": true\n  },\n  {\n    \"id\": 4,\n    \"firstName\": \"Maria\",\n    \"middleName\": \"\",\n    \"paternalSurname\": \"Rocha\",\n    \"maternalSurname\": \"Zavala\",\n    \"age\": 25,\n    \"sex\": \"F\",\n    \"birthDate\": \"04-01-2000\",\n    \"position\": \"DevSr\",\n    \"createdAt\": \"2026-12-02T09:49:08.8052752\",\n    \"active\": true\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "GetList",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{host}}/employees",
+          "host": [
+            "{{host}}"
+          ],
+          "path": [
+            "employees"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{host}}/employees",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "employees"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 02 Dec 2026 15:49:52 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "body": "[\n  {\n    \"id\": 2,\n    \"firstName\": \"Emanuel\",\n    \"middleName\": \"\",\n    \"paternalSurname\": \"Roque\",\n    \"maternalSurname\": \"Pimentel\",\n    \"age\": 33,\n    \"sex\": \"M\",\n    \"birthDate\": \"04-12-1992\",\n    \"position\": \"DevSr\",\n    \"createdAt\": \"2026-12-02T09:49:08.796958\",\n    \"active\": true\n  },\n  {\n    \"id\": 3,\n    \"firstName\": \"Jose\",\n    \"middleName\": \"\",\n    \"paternalSurname\": \"Pomelo\",\n    \"maternalSurname\": \"Laureles\",\n    \"age\": 45,\n    \"sex\": \"M\",\n    \"birthDate\": \"01-12-1995\",\n    \"position\": \"DevSr\",\n    \"createdAt\": \"2026-12-02T09:49:08.803772\",\n    \"active\": true\n  },\n  {\n    \"id\": 4,\n    \"firstName\": \"Maria\",\n    \"middleName\": \"\",\n    \"paternalSurname\": \"Rocha\",\n    \"maternalSurname\": \"Zavala\",\n    \"age\": 25,\n    \"sex\": \"F\",\n    \"birthDate\": \"04-01-2000\",\n    \"position\": \"DevSr\",\n    \"createdAt\": \"2026-12-02T09:49:08.805275\",\n    \"active\": true\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "SearchByName",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{host}}/employees/search?name=ema",
+          "host": [
+            "{{host}}"
+          ],
+          "path": [
+            "employees",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "name",
+              "value": "ema"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "SuccessNoResults",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{host}}/employees/search?name=mart",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "employees",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "mart"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 02 Dec 2026 15:51:11 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "body": "[]"
+        },
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{host}}/employees/search?name=ema",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "employees",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "ema"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 02 Dec 2026 15:51:44 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "body": "[\n  {\n    \"id\": 2,\n    \"firstName\": \"Emanuel\",\n    \"middleName\": \"\",\n    \"paternalSurname\": \"Roque\",\n    \"maternalSurname\": \"Pimentel\",\n    \"age\": 33,\n    \"sex\": \"M\",\n    \"birthDate\": \"04-12-1992\",\n    \"position\": \"DevSr\",\n    \"createdAt\": \"2026-12-02T09:49:08.796958\",\n    \"active\": true\n  }\n]"
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "host",
+      "value": ""
+    }
+  ]
+}
