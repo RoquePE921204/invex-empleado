@@ -11,3 +11,10 @@
 .env.*
 !.env.example
 .DS_Store
+# STS / Eclipse
+/.settings/
+/.factorypath
+/.classpath
+/.project
+/.springBeans
+/.sts4-cache/
