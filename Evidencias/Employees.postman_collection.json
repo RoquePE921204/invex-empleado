@@ -8,8 +8,110 @@
   },
   "item": [
     {
+      "name": "HealtCheck",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{host}}/actuator/health",
+          "host": [
+            "{{host}}"
+          ],
+          "path": [
+            "actuator",
+            "health"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{host}}/actuator/health",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "actuator",
+                "health"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-XSS-Protection",
+              "value": "1; mode=block"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, max-age=0, must-revalidate"
+            },
+            {
+              "key": "Pragma",
+              "value": "no-cache"
+            },
+            {
+              "key": "Expires",
+              "value": "0"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/vnd.spring-boot.actuator.v3+json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 00:42:04 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"status\": \"UP\"\n}"
+        }
+      ]
+    },
+    {
       "name": "GetById",
       "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{API_USERNAME}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{API_PASSWORD}}",
+              "type": "string"
+            }
+          ]
+        },
         "method": "GET",
         "header": [],
         "url": {
@@ -157,6 +259,21 @@
     {
       "name": "UpdateById",
       "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{API_USERNAME}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{API_PASSWORD}}",
+              "type": "string"
+            }
+          ]
+        },
         "method": "PUT",
         "header": [],
         "body": {
@@ -287,6 +404,21 @@
     {
       "name": "DeleteById",
       "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{API_USERNAME}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{API_PASSWORD}}",
+              "type": "string"
+            }
+          ]
+        },
         "method": "DELETE",
         "header": [],
         "url": {
@@ -426,6 +558,21 @@
     {
       "name": "Create",
       "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{API_USERNAME}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{API_PASSWORD}}",
+              "type": "string"
+            }
+          ]
+        },
         "method": "POST",
         "header": [],
         "body": {
@@ -553,6 +700,21 @@
     {
       "name": "GetList",
       "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{API_USERNAME}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{API_PASSWORD}}",
+              "type": "string"
+            }
+          ]
+        },
         "method": "GET",
         "header": [],
         "url": {
@@ -614,6 +776,21 @@
     {
       "name": "SearchByName",
       "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{API_USERNAME}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{API_PASSWORD}}",
+              "type": "string"
+            }
+          ]
+        },
         "method": "GET",
         "header": [],
         "url": {
@@ -740,6 +917,14 @@
   "variable": [
     {
       "key": "host",
+      "value": ""
+    },
+    {
+      "key": "API_USERNAME",
+      "value": ""
+    },
+    {
+      "key": "API_PASSWORD",
       "value": ""
     }
   ]
