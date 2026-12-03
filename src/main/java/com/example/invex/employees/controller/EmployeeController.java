@@ -25,6 +25,7 @@ import com.example.invex.employees.response.EmployeeResponse;
 import com.example.invex.employees.service.EmployeeService;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 
@@ -32,6 +33,7 @@ import lombok.RequiredArgsConstructor;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/employees")
+@SecurityRequirement(name = "basicAuth")
 @Tag(name = "Employees", description = "Employee management API")
 public class EmployeeController {
 
