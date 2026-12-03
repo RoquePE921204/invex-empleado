@@ -8,7 +8,7 @@
   },
   "item": [
     {
-      "name": "HealtCheck",
+      "name": "HealthCheck",
       "request": {
         "method": "GET",
         "header": [],
@@ -142,8 +142,8 @@
               ]
             }
           },
-          "status": "OK",
-          "code": 200,
+          "status": "Not Found",
+          "code": 404,
           "_postman_previewlanguage": "json",
           "header": [
             {
@@ -186,8 +186,8 @@
               ]
             }
           },
-          "status": "OK",
-          "code": 200,
+          "status": "Bad Request",
+          "code": 400,
           "_postman_previewlanguage": "json",
           "header": [
             {
@@ -322,8 +322,8 @@
               ]
             }
           },
-          "status": "OK",
-          "code": 200,
+          "status": "Bad Request",
+          "code": 400,
           "_postman_previewlanguage": "json",
           "header": [
             {
@@ -449,8 +449,8 @@
               ]
             }
           },
-          "status": "OK",
-          "code": 200,
+          "status": "Bad Request",
+          "code": 400,
           "_postman_previewlanguage": "json",
           "header": [
             {
@@ -474,7 +474,7 @@
           "body": "{\n  \"timestamp\": \"2026-12-02T15:42:35.895937200Z\",\n  \"status\": 400,\n  \"error\": \"Bad Request\",\n  \"message\": \"Invalid value for parameter: id\",\n  \"path\": \"/employees/A\"\n}"
         },
         {
-          "name": "UserNotFount",
+          "name": "UserNotFound",
           "originalRequest": {
             "method": "DELETE",
             "header": [],
@@ -489,8 +489,8 @@
               ]
             }
           },
-          "status": "OK",
-          "code": 200,
+          "status": "Not Found",
+          "code": 404,
           "_postman_previewlanguage": "json",
           "header": [
             {
@@ -533,8 +533,8 @@
               ]
             }
           },
-          "status": "OK",
-          "code": 200,
+          "status": "No Content",
+          "code": 204,
           "_postman_previewlanguage": "text",
           "header": [
             {
@@ -619,8 +619,8 @@
               ]
             }
           },
-          "status": "OK",
-          "code": 200,
+          "status": "Bad Request",
+          "code": 400,
           "_postman_previewlanguage": "json",
           "header": [
             {
@@ -667,8 +667,8 @@
               ]
             }
           },
-          "status": "OK",
-          "code": 200,
+          "status": "Created",
+          "code": 201,
           "_postman_previewlanguage": "json",
           "header": [
             {

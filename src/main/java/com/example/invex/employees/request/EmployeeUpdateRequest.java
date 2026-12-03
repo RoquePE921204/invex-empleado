@@ -21,31 +21,38 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
+@Schema(description = "Employee update data. All fields are optional. Omitted fields remain unchanged.")
 public class EmployeeUpdateRequest {
 
 	@Size(max = 100)
 	@Pattern(regexp = "(?s).*\\S.*")
 	@JsonSetter(nulls = Nulls.FAIL)
+	@Schema(description = "Employee first name", example = "Joseph")
 	private String firstName;
 
 	@Size(max = 100)
+	@Schema(description = "Employee middle name. Set to null to remove the current value.", example = "James", nullable = true)
 	private String middleName;
 
 	@Size(max = 100)
 	@Pattern(regexp = "(?s).*\\S.*")
 	@JsonSetter(nulls = Nulls.FAIL)
+	@Schema(description = "Employee paternal surname", example = "Joestar")
 	private String paternalSurname;
 
 	@Size(max = 100)
+	@Schema(description = "Employee maternal surname. Set to null to remove the current value.", example = "Brown", nullable = true)
 	private String maternalSurname;
 
 	@PositiveOrZero
 	@JsonSetter(nulls = Nulls.FAIL)
+	@Schema(description = "Employee age in years", example = "34", minimum = "0")
 	private Integer age;
 
 	@Size(max = 20)
 	@Pattern(regexp = "(?s).*\\S.*")
 	@JsonSetter(nulls = Nulls.FAIL)
+	@Schema(description = "Employee sex", example = "Male")
 	private String sex;
 
 	@Past
@@ -57,16 +64,20 @@ public class EmployeeUpdateRequest {
 	@Size(max = 150)
 	@Pattern(regexp = "(?s).*\\S.*")
 	@JsonSetter(nulls = Nulls.FAIL)
+	@Schema(description = "Employee job position", example = "Senior Java Developer")
 	private String position;
 
 	@JsonSetter(nulls = Nulls.FAIL)
+	@Schema(description = "Employee active status", example = "true")
 	private Boolean active;
 
 	@JsonIgnore
+	@Schema(hidden = true)
 	@Setter(AccessLevel.NONE)
 	private boolean middleNameProvided;
 
 	@JsonIgnore
+	@Schema(hidden = true)
 	@Setter(AccessLevel.NONE)
 	private boolean maternalSurnameProvided;
 
