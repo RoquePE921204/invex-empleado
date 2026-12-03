@@ -5,12 +5,13 @@ API REST para la gestión de empleados, desarrollada como parte de la evaluació
 ## 1. Tecnologías y requisitos
 
 - JDK 17 y Apache Maven 3.9.x (recomendado).
-- Spring Boot 2.7.18, Spring MVC, Spring Data JPA y Hibernate.
+- Spring Boot 2.7.18, Spring MVC, Spring Data JPA, Hibernate y Spring Security (HTTP Basic).
 - MySQL 8.0 para la ejecución de la aplicación y H2 en memoria para las pruebas.
 - Bean Validation, Jackson y Lombok 1.18.46.
 - Springdoc OpenAPI 1.8.0 y Swagger UI.
 - Spring Boot Actuator, SLF4J y Logback.
-- JUnit 5, Mockito y Spring Test.
+- JUnit 5, Mockito, Spring Test y Spring Security Test.
+- GitHub Actions para integración continua.
 
 Se requiere acceso a Internet para descargar las dependencias de Maven durante la primera compilación. La versión de Spring Boot se utiliza de acuerdo con el requisito de la evaluación.
 
@@ -41,20 +42,24 @@ El usuario utilizado por la aplicación debe contar con permisos de lectura, esc
 
 ### Variables de entorno
 
-La conexión se configura en `src/main/resources/application.properties` mediante las siguientes variables:
+La conexión y la autenticación se configuran en `src/main/resources/application.properties` mediante las siguientes variables:
 
 | Variable | Descripción | Valor |
 | --- | --- | --- |
 | `DB_URL` | URL JDBC de MySQL | `jdbc:mysql://localhost:3306/employees` (predeterminado) |
 | `DB_USERNAME` | Usuario de MySQL | Obligatorio |
 | `DB_PASSWORD` | Contraseña de MySQL | Obligatorio |
+| `API_USERNAME` | Usuario HTTP Basic de la API | Obligatorio |
+| `API_PASSWORD` | Contraseña HTTP Basic de la API | Obligatorio |
 
-Ejemplo en PowerShell (Windows):
+Ejemplo en PowerShell 7 (Windows):
 
 ```powershell
 $env:DB_URL = 'jdbc:mysql://localhost:3306/employees'
 $env:DB_USERNAME = 'root'
-$env:DB_PASSWORD = Read-Host 'MySQL password'
+$env:DB_PASSWORD = Read-Host 'MySQL password' -MaskInput
+$env:API_USERNAME = Read-Host 'API username'
+$env:API_PASSWORD = Read-Host 'API password' -MaskInput
 ```
 
 Ejemplo en Bash (Linux/macOS):
@@ -74,7 +79,7 @@ El archivo `.env.example` sirve como referencia de configuración. La aplicació
 1. Importar el proyecto mediante `File > Import > Maven > Existing Maven Projects` y seleccionar la carpeta que contiene `pom.xml`.
 2. Configurar el JDK y el nivel de compilación en Java 17. Si se utiliza Lombok en el IDE, instalar su integración correspondiente.
 3. Abrir `Run > Run Configurations > Spring Boot App` y seleccionar o crear una configuración para `EmployeeServiceApplication`.
-4. En `Environment`, definir `DB_USERNAME`, `DB_PASSWORD` y, si se requiere una URL distinta a la predeterminada, `DB_URL`.
+4. En `Environment`, definir `DB_USERNAME`, `DB_PASSWORD`, `API_USERNAME`, `API_PASSWORD` y, si se requiere una URL distinta a la predeterminada, `DB_URL`.
 5. Mantener seleccionada la opción `Append environment to native environment`, guardar la configuración y ejecutar.
 
 ## 3. Compilación y ejecución
@@ -82,7 +87,7 @@ El archivo `.env.example` sirve como referencia de configuración. La aplicació
 Con MySQL iniciado y las variables de entorno configuradas, ejecutar:
 
 ```bash
-mvn clean install
+mvn clean verify
 mvn spring-boot:run
 ```
 
@@ -110,18 +115,35 @@ Para comprobar el estado del servicio, consultar `/actuator/health`. Si sus indi
 }
 ```
 
+### Autenticación
+
+Los seis endpoints de empleados requieren HTTP Basic. Se utiliza un usuario configurado mediante variables de entorno, con rol `USER`. No existe registro de usuarios ni almacenamiento de usuarios en MySQL.
+
+Swagger UI, `/v3/api-docs` y `/actuator/health` permiten acceso sin autenticación. `/actuator/info` requiere autenticación.
+
+En Swagger UI, seleccionar `Authorize`, introducir el usuario y contraseña de la API y ejecutar las operaciones. Desde una terminal, se puede comprobar el acceso con:
+
+```bash
+curl -i http://localhost:8080/employees
+curl -i -u "$API_USERNAME" http://localhost:8080/employees
+```
+
+El primer comando devuelve `401 Unauthorized`; el segundo solicita la contraseña y devuelve `200 OK` si es correcta. En Windows se puede utilizar `curl.exe` y sustituir `$API_USERNAME` por `$env:API_USERNAME` en PowerShell.
+
+La configuración de seguridad es stateless y desactiva CSRF para esta prueba de consumo directo de la API. HTTP Basic no cifra las credenciales; para una exposición fuera del entorno local se requiere HTTPS y revisar la configuración de seguridad, incluida la protección CSRF según el tipo de cliente.
+
 ## 4. API REST
 
 Las peticiones con cuerpo deben utilizar `Content-Type: application/json`. Las respuestas con cuerpo se devuelven en JSON.
 
 | Método | Endpoint | Operación | Respuesta exitosa | Errores controlados |
 | --- | --- | --- | --- | --- |
-| GET | `/employees` | Consultar todos los empleados | 200 | |
-| GET | `/employees/{id}` | Consultar por ID | 200 | 400, 404 |
-| POST | `/employees` | Registrar uno o varios empleados | 201 | 400 |
-| PUT | `/employees/{id}` | Actualizar un empleado de forma total o parcial | 200 | 400, 404 |
-| DELETE | `/employees/{id}` | Eliminar un empleado | 204 | 400, 404 |
-| GET | `/employees/search?name={name}` | Buscar por nombre parcial | 200 | 400 |
+| GET | `/employees` | Consultar todos los empleados | 200 | 401 |
+| GET | `/employees/{id}` | Consultar por ID | 200 | 400, 401, 404 |
+| POST | `/employees` | Registrar uno o varios empleados | 201 | 400, 401 |
+| PUT | `/employees/{id}` | Actualizar un empleado de forma total o parcial | 200 | 400, 401, 404 |
+| DELETE | `/employees/{id}` | Eliminar un empleado | 204 | 400, 401, 404 |
+| GET | `/employees/search?name={name}` | Buscar por nombre parcial | 200 | 400, 401 |
 
 ### Modelo de datos
 
@@ -249,7 +271,7 @@ Ejemplo de respuesta `404 Not Found`:
 }
 ```
 
-Los datos inválidos generan `400 Bad Request`. Los detalles técnicos y el stack trace se registran en el servidor, mientras que el cliente recibe un mensaje controlado.
+Los datos inválidos generan `400 Bad Request`. Los errores de autenticación devuelven `401 Unauthorized` y son gestionados por Spring Security, fuera de `GlobalExceptionHandler`; no se garantiza la estructura `ErrorResponse` para ellos. Los detalles técnicos y el stack trace se registran en el servidor, mientras que el cliente recibe un mensaje controlado.
 
 ## 5. Arquitectura y estructura
 
@@ -267,6 +289,8 @@ El proyecto utiliza una arquitectura por capas con separación de las peticiones
 | `mapper` | Conversión entre modelos de entrada, entidad y respuesta. |
 | `exception` | Excepciones personalizadas. |
 | `handler` | Manejo centralizado de excepciones. |
+| `config` | Configuración de Spring Security y OpenAPI. |
+| `filter` | Registro de headers HTTP permitidos. |
 
 Se utiliza inyección de dependencias por constructor y operaciones funcionales con Streams. Las consultas de lectura se ejecutan en transacciones de solo lectura y las operaciones de escritura se ejecutan en transacciones propias. Las clases y los mensajes del API están escritos en inglés.
 
@@ -275,10 +299,10 @@ Se utiliza inyección de dependencias por constructor y operaciones funcionales 
 Ejecutar la suite completa:
 
 ```bash
-mvn clean test
+mvn clean verify
 ```
 
-No se necesita iniciar MySQL ni configurar sus credenciales para ejecutar las pruebas. Las pruebas de persistencia e integración utilizan H2 en memoria y el perfil `test`, definido en `src/test/resources/application-test.properties`. Las pruebas unitarias utilizan Mockito cuando corresponde.
+No se necesita iniciar MySQL ni configurar credenciales de MySQL o de la API para ejecutar las pruebas. Las pruebas de persistencia e integración utilizan H2 en memoria y el perfil `test`, definido en `src/test/resources/application-test.properties`. Las pruebas unitarias utilizan Mockito cuando corresponde.
 
 | Clase de prueba | Casos |
 | --- | ---: |
@@ -288,9 +312,13 @@ No se necesita iniciar MySQL ni configurar sus credenciales para ejecutar las pr
 | `EmployeeRepositoryTest` | 8 |
 | `EmployeeMapperTest` | 7 |
 | `EmployeeServiceApplicationTests` | 1 |
-| **Total** | **65** |
+| `RequestLoggingFilterTest` | 6 |
+| `SecurityConfigTest` | 6 |
+| **Total** | **77** |
 
-Los reportes de Maven Surefire se generan en `target/surefire-reports/`. La suite cubre las operaciones del API, validaciones, manejo de errores, búsqueda parcial, persistencia y actualizaciones parciales, incluida la eliminación de valores opcionales.
+Los reportes de Maven Surefire se generan en `target/surefire-reports/`. La suite cubre las operaciones del API, validaciones, manejo de errores, búsqueda parcial, persistencia y actualizaciones parciales, incluida la eliminación de valores opcionales. También cubre autenticación HTTP Basic, acceso público a OpenAPI y Health Check, y registro de headers permitidos sin incluir credenciales de autenticación.
+
+Resultado de los reportes incluidos en la última ejecución local (2 de diciembre de 2026): 77 pruebas, 0 fallos, 0 errores y 0 omitidas.
 
 ## 7. Logs y monitoreo
 
@@ -301,6 +329,8 @@ La configuración se encuentra en `src/main/resources/application.properties`. L
 - Operaciones de creación, actualización y eliminación: `INFO`.
 - Excepciones controladas: `WARN`, con detalle técnico y stack trace en `DEBUG`.
 
+`RequestLoggingFilter` registra el método HTTP, la URI y los headers `Content-Type`, `Accept`, `User-Agent`, `Host` y `Content-Length` cuando están presentes. No incluye `Authorization`, `Cookie` ni `X-API-Key` en su lista de headers permitidos. Elimina saltos de línea CR y LF de los valores antes de registrarlos.
+
 Actuator expone los endpoints `health` e `info`. El endpoint de salud no muestra detalles internos. Para un entorno con datos reales, se recomienda ajustar el nivel de logging para evitar registrar datos personales contenidos en las excepciones.
 
 ## 8. Evidencias y pruebas manuales
@@ -309,9 +339,11 @@ Actuator expone los endpoints `health` e `info`. El endpoint de salud no muestra
 
 Importar la [colección Employees](Evidencias/Employees.postman_collection.json) en Postman. Configurar la variable de colección `host` con el valor `http://localhost:8080`, ya que el archivo exportado no contiene un valor predeterminado.
 
-La colección incluye las seis operaciones del API y 13 ejemplos de peticiones y respuestas guardadas, con casos exitosos y errores controlados. Para reproducirlas en una base de datos nueva, crear empleados primero y utilizar los identificadores devueltos por el servidor en las consultas, actualizaciones y eliminaciones.
+Configurar también las variables `API_USERNAME` y `API_PASSWORD` con las credenciales de la aplicación. Las seis operaciones de empleados utilizan Basic Auth mediante estas variables; HealthCheck no requiere autenticación.
 
-Los ejemplos guardados pueden mostrar metadatos HTTP `200 OK` aunque su contenido corresponda a un error o a otro código de éxito. Al ejecutar una petición, verificar el estado HTTP real según la tabla de la sección API REST.
+La colección incluye las seis operaciones del API, una consulta de salud y 14 ejemplos de peticiones y respuestas guardadas, con casos exitosos y errores controlados. Para reproducirlas en una base de datos nueva, crear empleados primero y utilizar los identificadores devueltos por el servidor en las consultas, actualizaciones y eliminaciones.
+
+Los ejemplos guardados incluyen los códigos HTTP correspondientes a cada caso. Al ejecutar una petición, verificar el estado HTTP real según la tabla de la sección API REST.
 
 ### Swagger UI
 
@@ -325,10 +357,40 @@ Las capturas de la documentación se encuentran en [`Evidencias/Swagger`](Eviden
 - [Eliminación](Evidencias/Swagger/DeleteById.jpg)
 - [Búsqueda por nombre](Evidencias/Swagger/SearchByName.jpg)
 
-Swagger permite ejecutar peticiones desde el navegador. Los ejemplos autogenerados de fecha y algunos códigos HTTP de la documentación visual pueden diferir del contrato efectivo. Utilizar los ejemplos y códigos descritos en este README al realizar las pruebas.
+Swagger permite ejecutar peticiones desde el navegador y documenta los códigos de respuesta, los DTO y la autenticación Basic. Si el ejemplo de `birthDate` muestra literalmente `dd-MM-yyyy`, sustituirlo por una fecha válida como `04-12-1992`. El POST admite un objeto individual o un arreglo no vacío, aunque el esquema generado pueda mostrar solamente el arreglo.
 
-## 9. Control de versiones y alcance
+Las capturas pueden corresponder a etapas anteriores del desarrollo; consultar Swagger UI y `/v3/api-docs` en la aplicación en ejecución para revisar el contrato vigente.
 
-El repositorio se organiza mediante las ramas `master`, `develop` y `feature-desarrollo-inicial`, siguiendo la separación de desarrollo e integración de Git Flow.
+### Evidencias adicionales
 
-El proyecto incluye Actuator, una colección Postman y documentación OpenAPI. Spring Security, Dockerización, pipeline CI/CD y registro de headers no están implementados en esta versión. La aplicación está destinada a la evaluación técnica y ejecución local; no incorpora autenticación ni autorización para exposición pública.
+- [Integración continua](Evidencias/EvidenciaCICD.jpg)
+- [Pipeline](Evidencias/EvidenciaPipeline.jpg)
+- [Health Check](Evidencias/EvidenciaHealtCheck.jpg)
+- [Autenticación exitosa](Evidencias/EvidenciaSecuritySuccess.jpg)
+- [Acceso no autorizado](Evidencias/EvidenciaSecurityUnAuth.jpg)
+
+## 9. Integración continua
+
+El workflow [Employee Service CI](.github/workflows/ci.yml) se ejecuta en GitHub Actions sobre Ubuntu con Java 17 (Temurin).
+
+Se activa al subir cambios a `master`, `develop` o ramas `feature-*`, y al abrir o actualizar Pull Requests hacia `develop` o `master`.
+
+El pipeline descarga el código, configura Java y la caché de Maven, ejecuta `mvn -B clean verify` y publica los reportes de Surefire (`test-reports`) y el JAR de la aplicación (`employee-service`) como artefactos de la ejecución. Los reportes se intentan publicar incluso cuando las pruebas fallan. No requiere una instancia de MySQL ni credenciales de ejecución, ya que las pruebas utilizan H2 y credenciales ficticias.
+
+## 10. Control de versiones y alcance
+
+Se utiliza un flujo basado en Git Flow: las ramas `feature-*` se integran en `develop` y la versión final se integra en `master`. Los Pull Requests permiten revisar los cambios y ejecutar las comprobaciones automatizadas.
+
+La implementación incluye los requisitos funcionales y técnicos de la evaluación, además de los siguientes extras:
+
+| Extra | Estado |
+| --- | --- |
+| Spring Security | Implementado |
+| Health Check (Actuator) | Implementado |
+| Postman Collection | Implementado |
+| Documentación del contrato API | Implementado |
+| Registro de headers en logs | Implementado |
+| Pipeline básico CI/CD | Integración continua (CI) implementada; CD no implementado |
+| Dockerización | No implementada |
+
+La contenerización y la entrega o despliegue continuo quedan fuera del alcance de esta versión. El proyecto se entrega para ejecución local mediante Maven o el JAR generado, con MySQL y las variables de entorno correspondientes.
